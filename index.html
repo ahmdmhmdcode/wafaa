@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>إلي حبيبة قلبي وعيني وفاء ♥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- خلفية بتلات الورد المتحركة المستمرة -->
+  <div id="petals-layer" class="petals-layer" aria-hidden="true"></div>
+
+  <!-- زينة الورد على أطراف الصفحة -->
+  <div id="corner-florals" class="corner-florals" aria-hidden="true"></div>
+
+  <!-- المرحلة 1: شاشة الظرف المغلق (زي الفيديو تماماً) -->
+  <section id="envelope-screen" class="envelope-screen" aria-label="رسالة مغلقة">
+    <div id="envelope-surrounding-flowers" class="envelope-surrounding-flowers" aria-hidden="true"></div>
+
+    <div class="envelope-stage">
+      <button id="open-envelope-btn" class="envelope-btn" type="button" aria-label="دوسي يحياتي">
+        <div class="envelope-wrapper">
+          <!-- ورد بيطلع من الظرف وزخرفة نباتية -->
+          <div class="envelope-card">
+            <div class="envelope-back"></div>
+            <div class="envelope-letter-peek">
+              <span>إلى وفاء ♥</span>
+            </div>
+            <div class="envelope-left-fold"></div>
+            <div class="envelope-right-fold"></div>
+            <div class="envelope-bottom-fold"></div>
+            <div class="envelope-top-flap">
+              <!-- باقة ورد مرسومة على غطاء الظرف زي الفيديو -->
+              <svg class="envelope-flap-art" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g opacity="0.95">
+                  <path d="M90 100 C85 75, 76 55, 65 36" stroke="#6E8264" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M90 100 C92 72, 95 50, 96 24" stroke="#6E8264" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M90 100 C100 78, 110 58, 120 40" stroke="#6E8264" stroke-width="2.2" stroke-linecap="round"/>
+                  <!-- أوراق شجر -->
+                  <ellipse cx="70" cy="68" rx="9" ry="4.5" transform="rotate(-35 70 68)" fill="#8EA684"/>
+                  <ellipse cx="110" cy="70" rx="9" ry="4.5" transform="rotate(35 110 70)" fill="#8EA684"/>
+                  <ellipse cx="80" cy="48" rx="7.5" ry="3.8" transform="rotate(-48 80 48)" fill="#A1B797"/>
+                  <ellipse cx="104" cy="46" rx="7.5" ry="3.8" transform="rotate(42 104 46)" fill="#A1B797"/>
+                  <!-- وردات رقيقة -->
+                  <circle cx="96" cy="24" r="9" fill="#E9A5B4"/>
+                  <circle cx="96" cy="24" r="5" fill="#D4748B"/>
+                  <circle cx="64" cy="36" r="8" fill="#F2C7CE"/>
+                  <circle cx="64" cy="36" r="4" fill="#DC889B"/>
+                  <circle cx="120" cy="39" r="7.5" fill="#F4D7B7"/>
+                  <circle cx="120" cy="39" r="3.8" fill="#DF9C83"/>
+                  <circle cx="81" cy="34" r="5.5" fill="#C9A7D6"/>
+                  <circle cx="109" cy="32" r="5" fill="#F7E4EC"/>
+                </g>
+              </svg>
+            </div>
+            <!-- ختم الشمع البنفسجي/الوردي في النص زي الفيديو -->
+            <div class="wax-seal">
+              <svg viewBox="0 0 40 40" class="seal-flower" aria-hidden="true">
+                <circle cx="20" cy="20" r="17" fill="#B596C7"/>
+                <circle cx="20" cy="20" r="13.5" fill="#C5A8D6" stroke="#9B7BB0" stroke-width="1"/>
+                <path d="M20 13.5 C21.5 11.5, 25 11.8, 25.5 14.5 C26.2 17.8, 22.5 21, 20 23.5 C17.5 21, 13.8 17.8, 14.5 14.5 C15 11.8, 18.5 11.5, 20 13.5 Z" fill="#FDF7FA"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <p class="tap-to-open">دوسي يحياتي <span class="inline-heart" aria-hidden="true">♥</span></p>
+      </button>
+    </div>
+  </section>
+
+  <!-- المرحلة 2: انفجار الورد اللي بيملى الشاشة كلها زي الفيديو -->
+  <div id="bloom-transition" class="bloom-transition" aria-hidden="true">
+    <div id="bloom-canvas" class="bloom-canvas"></div>
+  </div>
+
+  <!-- المرحلة 3: الصفحة الرئيسية -->
+  <main id="main-experience" class="main-experience hidden" aria-live="polite">
+    <!-- الهيدر العلوي: رقم 5 جوه قلب وتحته Years + من أحمودي إلى وفاء -->
+    <header class="hero-header">
+      <div class="five-years-badge" aria-label="5 Years">
+        <div class="heart-emblem">
+          <svg class="heart-svg" viewBox="0 0 140 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="heartGrad" x1="20" y1="15" x2="120" y2="115" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E58CA2" />
+                <stop offset="55%" stop-color="#CC647E" />
+                <stop offset="100%" stop-color="#A8465F" />
+              </linearGradient>
+              <radialGradient id="heartGlow" cx="45%" cy="32%" r="55%">
+                <stop offset="0%" stop-color="#FFDCE5" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#CC647E" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <!-- ورد رقيق حوالين القلب -->
+            <circle cx="24" cy="30" r="8" fill="#F4C5D0" opacity="0.85"/>
+            <circle cx="116" cy="30" r="8" fill="#F4C5D0" opacity="0.85"/>
+            <circle cx="17" cy="46" r="5.5" fill="#9BB38F" opacity="0.8"/>
+            <circle cx="123" cy="46" r="5.5" fill="#9BB38F" opacity="0.8"/>
+            <!-- شكل القلب -->
+            <path d="M70 116 C67 113.5, 16 78, 16 42 C16 22.5, 31.5 10, 48.5 10 C59 10, 66.5 15.5, 70 22 C73.5 15.5, 81 10, 91.5 10 C108.5 10, 124 22.5, 124 42 C124 78, 73 113.5, 70 116 Z" fill="url(#heartGrad)" stroke="#9A3B53" stroke-width="1.5"/>
+            <path d="M70 112 C67 109.5, 20 76, 20 42 C20 25, 33.5 14, 48.5 14 C58.5 14, 65.5 19.5, 70 26.5 C74.5 19.5, 81.5 14, 91.5 14 C106.5 14, 120 25, 120 42 C120 76, 73 109.5, 70 112 Z" fill="url(#heartGlow)"/>
+          </svg>
+          <span class="heart-number">5</span>
+        </div>
+        <span class="years-label">Years</span>
+      </div>
+
+      <p class="eyebrow-tag">من احمد إلي قلبه <span class="inline-heart" aria-hidden="true">♥</span></p>
+      <h1 class="main-title">حاجه بسيطه عشانك يعيوني <span class="inline-heart" aria-hidden="true">♥</span></h1>
+
+      <!-- عداد الأيام والساعات والدقايق والثواني من تاريخ 5/8/2022 -->
+      <section class="love-counter-section" aria-label="عداد علاقتنا منذ 5 أغسطس 2022">
+        <p class="counter-caption">من صغرنا واحنا سوا ولحد آخر نفس فيا <span class="inline-heart" aria-hidden="true">♥</span></p>
+        <div class="counter-grid" dir="ltr">
+          <div class="counter-box">
+            <span id="cnt-days" class="counter-value">0</span>
+            <span class="counter-unit">يوم</span>
+          </div>
+          <div class="counter-sep">:</div>
+          <div class="counter-box">
+            <span id="cnt-hours" class="counter-value">00</span>
+            <span class="counter-unit">ساعة</span>
+          </div>
+          <div class="counter-sep">:</div>
+          <div class="counter-box">
+            <span id="cnt-minutes" class="counter-value">00</span>
+            <span class="counter-unit">دقيقة</span>
+          </div>
+          <div class="counter-sep">:</div>
+          <div class="counter-box">
+            <span id="cnt-seconds" class="counter-value">00</span>
+            <span class="counter-unit">ثانية</span>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <!-- شريط الكاسيت النباتي المزخرف بالورد زي الفيديو بالظبط -->
+    <section class="cassette-stage" aria-label="شريط الكاسيت">
+      <div class="cassette-floral-halo" id="cassette-floral-halo" aria-hidden="true"></div>
+      <div id="cassette-device" class="cassette-device">
+        <svg class="cassette-svg" viewBox="0 0 540 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cassBody" x1="0" y1="0" x2="540" y2="340" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8FA686"/>
+              <stop offset="50%" stop-color="#7D9574"/>
+              <stop offset="100%" stop-color="#6B8263"/>
+            </linearGradient>
+            <linearGradient id="cassLabel" x1="60" y1="45" x2="480" y2="230" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FBF7EE"/>
+              <stop offset="100%" stop-color="#EFE5CF"/>
+            </linearGradient>
+            <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+              <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#4A3F35" flood-opacity="0.18"/>
+            </filter>
+          </defs>
+
+          <!-- جسم الكاسيت -->
+          <rect x="20" y="20" width="500" height="300" rx="26" fill="url(#cassBody)" stroke="#5B6E54" stroke-width="2" filter="url(#softShadow)"/>
+          <rect x="28" y="28" width="484" height="284" rx="20" stroke="#A6BA9E" stroke-width="1.2" opacity="0.6"/>
+
+          <!-- مسامير الأركان -->
+          <g fill="#B6B0A4" stroke="#626D5B" stroke-width="1">
+            <circle cx="44" cy="44" r="6"/><line x1="40" y1="44" x2="48" y2="44" stroke="#5A584F"/>
+            <circle cx="496" cy="44" r="6"/><line x1="492" y1="44" x2="500" y2="44" stroke="#5A584F"/>
+            <circle cx="44" cy="296" r="6"/><line x1="40" y1="296" x2="48" y2="296" stroke="#5A584F"/>
+            <circle cx="496" cy="296" r="6"/><line x1="492" y1="296" x2="500" y2="296" stroke="#5A584F"/>
+          </g>
+
+          <!-- الملصق الكريمي المزخرف بالورد زي الفيديو -->
+          <rect x="58" y="48" width="424" height="190" rx="14" fill="url(#cassLabel)" stroke="#D9CCB3" stroke-width="1.5"/>
+
+          <!-- زخرفة الورد على طرفي الملصق -->
+          <g opacity="0.92">
+            <!-- ورد يسار -->
+            <path d="M78 130 C74 105, 76 80, 96 64" stroke="#6E8566" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="81" cy="96" rx="11" ry="5" transform="rotate(-35 81 96)" fill="#99B08F"/>
+            <ellipse cx="92" cy="78" rx="9" ry="4.5" transform="rotate(-55 92 78)" fill="#88A17E"/>
+            <circle cx="76" cy="112" r="13" fill="#F0B7C4"/>
+            <circle cx="76" cy="112" r="7" fill="#D97C92"/>
+            <circle cx="96" cy="68" r="10" fill="#F5D3B8"/>
+            <circle cx="96" cy="68" r="5" fill="#DF967E"/>
+            <circle cx="78" cy="154" r="9" fill="#E89DAE"/>
+            <circle cx="78" cy="154" r="4.5" fill="#C9647D"/>
+            <ellipse cx="84" cy="176" rx="10" ry="4.5" transform="rotate(28 84 176)" fill="#93AA89"/>
+
+            <!-- ورد يمين -->
+            <path d="M462 130 C466 105, 464 80, 444 64" stroke="#6E8566" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="459" cy="96" rx="11" ry="5" transform="rotate(35 459 96)" fill="#99B08F"/>
+            <ellipse cx="448" cy="78" rx="9" ry="4.5" transform="rotate(55 448 78)" fill="#88A17E"/>
+            <circle cx="464" cy="112" r="13" fill="#F0B7C4"/>
+            <circle cx="464" cy="112" r="7" fill="#D97C92"/>
+            <circle cx="444" cy="68" r="10" fill="#F5D3B8"/>
+            <circle cx="444" cy="68" r="5" fill="#DF967E"/>
+            <circle cx="462" cy="154" r="9" fill="#E89DAE"/>
+            <circle cx="462" cy="154" r="4.5" fill="#C9647D"/>
+            <ellipse cx="456" cy="176" rx="10" ry="4.5" transform="rotate(-28 456 176)" fill="#93AA89"/>
+          </g>
+
+          <!-- شريط العنوان أعلى الملصق -->
+          <path d="M185 68 L355 68 L345 96 L195 96 Z" fill="#F5E5E9" stroke="#DFB9C4" stroke-width="1"/>
+          <text x="270" y="87" text-anchor="middle" fill="#4A3833" font-family="Amiri, serif" font-size="18" font-weight="700">أحمودي ♥ وفاء</text>
+
+          <!-- نافذة البكرات والـ Tape -->
+          <rect x="130" y="114" width="280" height="84" rx="42" fill="#4A5445" stroke="#C8BDAA" stroke-width="3"/>
+          <!-- نافذة الشريط البني في النص -->
+          <rect x="218" y="132" width="104" height="48" rx="8" fill="#2B2420" stroke="#7A7369" stroke-width="1.5"/>
+          <line x1="230" y1="145" x2="310" y2="145" stroke="#5A4A42" stroke-width="4" stroke-dasharray="3 3"/>
+          <line x1="230" y1="167" x2="310" y2="167" stroke="#5A4A42" stroke-width="4" stroke-dasharray="3 3"/>
+
+          <!-- البكرة اليسرى (تدور أثناء التشغيل) -->
+          <g class="cassette-reel reel-left" style="transform-origin: 174px 156px;">
+            <circle cx="174" cy="156" r="28" fill="#FAF5EA" stroke="#C8BDAA" stroke-width="2"/>
+            <circle cx="174" cy="156" r="14" fill="#5D534B"/>
+            <g fill="#FAF5EA">
+              <rect x="171.5" y="136" width="5" height="9" rx="1.5"/>
+              <rect x="171.5" y="167" width="5" height="9" rx="1.5"/>
+              <rect x="154" y="153.5" width="9" height="5" rx="1.5"/>
+              <rect x="185" y="153.5" width="9" height="5" rx="1.5"/>
+              <rect x="159" y="141" width="5" height="8" rx="1.5" transform="rotate(-45 161.5 145)"/>
+              <rect x="184" y="164" width="5" height="8" rx="1.5" transform="rotate(-45 186.5 168)"/>
+            </g>
+          </g>
+
+          <!-- البكرة اليمنى (تدور أثناء التشغيل) -->
+          <g class="cassette-reel reel-right" style="transform-origin: 366px 156px;">
+            <circle cx="366" cy="156" r="28" fill="#FAF5EA" stroke="#C8BDAA" stroke-width="2"/>
+            <circle cx="366" cy="156" r="14" fill="#5D534B"/>
+            <g fill="#FAF5EA">
+              <rect x="363.5" y="136" width="5" height="9" rx="1.5"/>
+              <rect x="363.5" y="167" width="5" height="9" rx="1.5"/>
+              <rect x="346" y="153.5" width="9" height="5" rx="1.5"/>
+              <rect x="377" y="153.5" width="9" height="5" rx="1.5"/>
+              <rect x="351" y="141" width="5" height="8" rx="1.5" transform="rotate(-45 353.5 145)"/>
+              <rect x="376" y="164" width="5" height="8" rx="1.5" transform="rotate(-45 378.5 168)"/>
+            </g>
+          </g>
+
+          <!-- قاعدة الكاسيت السفلية + أزرار ورد صغيرة زي الفيديو -->
+          <path d="M115 320 L140 256 L400 256 L425 320 Z" fill="#687C61" stroke="#53654D" stroke-width="1.5"/>
+          <circle cx="176" cy="292" r="8" fill="#3B4537"/>
+          <circle cx="364" cy="292" r="8" fill="#3B4537"/>
+          <rect x="218" y="284" width="14" height="14" rx="3" fill="#3B4537"/>
+          <rect x="308" y="284" width="14" height="14" rx="3" fill="#3B4537"/>
+          <!-- لمسة ورد في النص تحت -->
+          <circle cx="252" cy="285" r="11" fill="#F0B5C4"/>
+          <circle cx="252" cy="285" r="5" fill="#D4748B"/>
+          <circle cx="272" cy="292" r="9" fill="#F4D3BD"/>
+          <circle cx="272" cy="292" r="4" fill="#D99679"/>
+          <circle cx="290" cy="284" r="7.5" fill="#FAF0E4"/>
+        </svg>
+      </div>
+
+      <!-- شريط الخلفية: Ed Sheeran - Perfect -->
+      <div class="bg-music-pill" id="bg-music-pill">
+        <button id="bg-toggle-btn" class="bg-toggle-btn" type="button" aria-label="تشغيل أو إيقاف أغنية الخلفية">
+          <span class="bg-icon" id="bg-icon">❚❚</span>
+        </button>
+        <div class="bg-meta">
+          <span class="bg-badge">موسيقى الخلفية</span>
+          <span class="bg-song-name">Perfect — Ed Sheeran</span>
+          <span class="bg-lyric-cue">"because we were just kids when we fell in love"</span>
+        </div>
+        <div class="equalizer-bars" id="bg-eq" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- المحتوى الرئيسي: عمودين زي الفيديو (الأغاني + الجواب) -->
+    <section class="content-columns">
+      <!-- العمود الأول (يمين في العربي): قائمة الأغاني المقترحة + المشغل المباشر على الصفحة -->
+      <div class="playlist-column">
+        <div class="section-heading-row">
+          <h2 class="section-label">الأغاني المقترحة ليكي</h2>
+          <span class="inline-note-badge">بتشتغل هنا على طول</span>
+        </div>
+
+        <ul class="track-list" id="track-list">
+          <li class="track-item" data-track-id="0">
+            <div class="track-info">
+              <span class="track-num">01</span>
+              <div class="track-text">
+                <strong class="track-title">ما تغيبش ثواني</strong>
+                <span class="track-artist">وائل جسار</span>
+              </div>
+            </div>
+            <button class="track-play-btn" type="button" data-track-id="0" aria-label="تشغيل أغنية ما تغيبش ثواني لوائل جسار">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+          </li>
+
+          <li class="track-item" data-track-id="1">
+            <div class="track-info">
+              <span class="track-num">02</span>
+              <div class="track-text">
+                <strong class="track-title">كل وعد (وعدتهولك هاوفيهولك ماتخافيش)</strong>
+                <span class="track-artist">وائل جسار</span>
+              </div>
+            </div>
+            <button class="track-play-btn" type="button" data-track-id="1" aria-label="تشغيل أغنية كل وعد لوائل جسار">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+          </li>
+
+          <li class="track-item" data-track-id="2">
+            <div class="track-info">
+              <span class="track-num">03</span>
+              <div class="track-text">
+                <strong class="track-title">قول بقى يا حبيبي لمين أنا لو مش ليك (مكتوبة ليك)</strong>
+                <span class="track-artist">إليسا</span>
+              </div>
+            </div>
+            <button class="track-play-btn" type="button" data-track-id="2" aria-label="تشغيل أغنية مكتوبة ليك لإليسا">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+          </li>
+        </ul>
+
+        <p class="now-playing-status" id="now-playing-status">اضغطي على أي أغنية عشان تشتغل هنا مباشرة</p>
+
+        <!-- المشغل المدمج على الصفحة نفسها (زي كارت المشغل في الفيديو) -->
+        <div class="onpage-player-card" id="onpage-player-card">
+          <div class="player-media-frame" id="player-media-frame">
+            <!-- مشغل يوتيوب مدمج داخل الصفحة (لا ينقل خارج الموقع) -->
+            <div id="yt-player-host" class="yt-player-host"></div>
+            <!-- واجهة الصوت المباشر الاحتياطية لو اتفتح محلياً بدون سيرفر -->
+            <div id="audio-visual-stage" class="audio-visual-stage hidden">
+              <div class="vinyl-bloom"></div>
+              <p id="audio-stage-title" class="audio-stage-title">Perfect — Ed Sheeran</p>
+              <p id="audio-stage-sub" class="audio-stage-sub">شغالة جوه الصفحة ♥</p>
+            </div>
+          </div>
+
+          <div class="custom-player-controls">
+            <button id="main-play-pause" class="ctrl-btn" type="button" aria-label="تشغيل أو إيقاف">
+              <span id="main-ctrl-icon">▶</span>
+            </button>
+            <div class="progress-wrap" dir="ltr">
+              <div class="time-row">
+                <span id="time-current">0:00</span>
+                <span id="time-duration">0:00</span>
+              </div>
+              <input id="seek-bar" class="seek-bar" type="range" min="0" max="100" value="0" aria-label="شريط التقدم" />
+            </div>
+            <button id="mute-btn" class="ctrl-btn ctrl-mute" type="button" aria-label="كتم أو تشغيل الصوت">🔊</button>
+          </div>
+          <p id="player-hint" class="player-hint hidden"></p>
+        </div>
+      </div>
+
+      <!-- العمود الثاني (يسار في العربي): ورقة الجواب المنسقة بخط مريح للعين -->
+      <article class="letter-column">
+        <div class="letter-card">
+          <div class="letter-corner-rose top-right" id="letter-rose-tr" aria-hidden="true"></div>
+          <div class="letter-corner-rose bottom-left" id="letter-rose-bl" aria-hidden="true"></div>
+
+          <div class="letter-header-label">رساله من حبيبك</div>
+
+          <div class="letter-body">
+            <p>عامله اي يحبيبة عمري ؟ أتمنى تكوني بخير، في نهايه السنه دي أتمنى من كل قلبي ان السنه الجايه نكون قربنا أكتر من بعضنا وأخدنا اول خطوه مهمه في علاقتنا،</p>
+
+            <p>بحبك،<br />وبسعى وهسعى عشانك وعشانا وربنا يجعلها رحله خفيفه وسهله علينا،</p>
+
+            <p>المهم أنا بحبك موتتت يلوزتي قولاً وفعلاً ربنا يديمك في حياتي وتفضلي محليه عليا الدنيا بوجودك يحبيبة عيوني،</p>
+
+            <p class="letter-closing-love">بحبك .</p>
+
+            <p class="letter-signature">حبيبك / أحمودي</p>
+          </div>
+
+          <!-- تحت الجواب مباشرة كما طُلب -->
+          <div class="under-letter-dedication">
+            <span class="dedication-ornament">❦</span>
+            <p class="dedication-text">إلي حبيبة قلبي وعيني وفاء</p>
+            <span class="dedication-heart">♥</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- كارت الباقة والورد الكتير (مستوحى من الجزء الشمال في الفيديو) -->
+    <section class="bouquet-showcase" aria-label="باقة ورد لوفاء">
+      <div class="bouquet-card">
+        <div class="bouquet-header">
+          <span class="bouquet-tag">كام ورده عشانك يروحي <span class="inline-heart" aria-hidden="true">♥</span></span>
+          <span class="bouquet-from">من احمودك <span class="inline-heart" aria-hidden="true">♥</span></span>
+        </div>
+        <div id="bouquet-illustration" class="bouquet-illustration"></div>
+        <div class="bouquet-actions">
+          <button id="shower-flowers-btn" class="shower-btn" type="button">
+            <span>🌸</span>
+            <span>أمطري الشاشة ورد تاني</span>
+          </button>
+          <button id="replay-bloom-btn" class="replay-btn" type="button">
+            <span>إعادة فتح الرسالة</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <audio id="fallback-audio" preload="none" crossorigin="anonymous"></audio>
+
+  <script src="flowers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
